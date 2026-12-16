@@ -1,37 +1,237 @@
-<!doctype html>
-<html lang="ko" data-theme="dark">
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이강현 | 자율주행·3D 재구성 연구, 사진</title>
-<meta name="description" content="이강현의 홈페이지. 자율주행과 3D 재구성을 연구하는 대학원생, 취미는 사진 찍기.">
-<meta property="og:title" content="이강현 · Kanghyun Lee"><meta property="og:image" content="https://totokangto.github.io/img/hero-poster.webp?v=8116b151"><meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=327f85d5">
-<script>try{var q=new URLSearchParams(location.search),t=q.get('theme')||localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanghyun Lee · 이강현</title>
+<meta name="description" content="Kanghyun Lee - M.S. student in Computer Engineering at Kyung Hee University (Visual AI Lab). Research on end-to-end autonomous driving, 3D reconstruction and multi-task learning.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Kanghyun Lee">
+<meta property="og:description" content="M.S. student, Visual AI Lab, Kyung Hee University - end-to-end autonomous driving, 3D reconstruction, multi-task learning.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('kl-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('kl-lang');if(l==='en'||l==='ko'){document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;}}catch(e){}})();</script>
 </head>
 <body>
-<a id="skip" class="skip" href="#nav">본문으로 건너뛰기</a>
-<img class="poster poster-dark" src="img/hero-poster-dark.webp?v=8116b151" alt="" aria-hidden="true"><img class="poster poster-light" src="img/hero-poster-light.webp?v=4812a581" alt="" aria-hidden="true">
-<canvas id="scene" role="img" aria-label="자율주행 자동차와 카메라가 있는 복셀 디오라마"></canvas>
+<a class="skip" href="#main"><span class="ko">본문으로 건너뛰기</span><span class="en">Skip to content</span></a>
 <header class="top">
-  <button class="brand" id="brand" type="button" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="9" width="18" height="8" fill="currentColor"/><rect x="6" y="5" width="10" height="5" fill="currentColor"/><rect x="4" y="17" width="4" height="3" fill="currentColor"/><rect x="14" y="17" width="4" height="3" fill="currentColor"/></svg><span id="brand-name">이강현 · Kanghyun Lee</span></button>
-  <nav id="nav" class="sr-nav" aria-label="Pages">
-    <a href="./#about" data-route="about">소개</a><a href="./#research" data-route="research">연구</a><a href="./#ai" data-route="ai">AI 활용</a><a href="./#photos" data-route="photos">사진</a><a href="./#contact" data-route="contact">연락</a>
-  </nav>
-  <div class="tools"><button id="lang" type="button" aria-label="EN: Switch to English">EN</button><button id="theme" type="button" aria-label="Toggle light / dark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button></div>
+  <div class="wrap top-in">
+    <a class="brand" href="#about"><span class="ko">이강현</span><span class="en">Kanghyun Lee</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about"><span class="ko">소개</span><span class="en">About</span></a>
+      <a href="#news"><span class="ko">소식</span><span class="en">News</span></a>
+      <a href="#publications"><span class="ko">논문</span><span class="en">Publications</span></a>
+      <a href="#experience"><span class="ko">경력</span><span class="en">Experience</span></a>
+      <a href="#awards"><span class="ko">수상</span><span class="en">Awards</span></a>
+      <a href="#ai-works">AI Works</a>
+    </nav>
+    <div class="tools">
+      <button class="tbtn" id="lang-btn" type="button"><span class="ko" aria-label="Switch to English">EN</span><span class="en" aria-label="한국어로 보기">KO</span></button>
+      <button class="tbtn" id="theme-btn" type="button"><span class="ko">테마</span><span class="en">Theme</span></button>
+    </div>
+  </div>
 </header>
-<p id="shout" class="shout"><span id="shout-pre"></span><a id="shout-link" href="https://www.craftz.dog/" target="_blank" rel="noopener noreferrer"></a><span id="shout-post"></span></p>
-<p id="hint" class="hint">물체 위에 올려 보세요. 눌러서 열립니다.</p>
-<div id="tip" class="tip" hidden></div>
-<noscript><div class="noscript"><h1>이강현 · Kanghyun Lee</h1><p>Graduate researcher in autonomous driving and 3D reconstruction. / 자율주행과 3D 재구성을 연구하는 대학원생.</p><p><a href="mailto:khlee01@khu.ac.kr">khlee01@khu.ac.kr</a> · <a href="https://www.linkedin.com/in/kanghyun-lee-32a9a9375">LinkedIn</a></p><p>This site needs JavaScript. / 이 사이트는 JavaScript가 필요합니다.</p></div></noscript>
-<dialog class="win egg" id="egg"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/bass</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
-<dialog class="win" data-route="about"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/about-me</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
-<dialog class="win" data-route="research"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/research</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
-<dialog class="win" data-route="ai"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/ai-works</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
-<dialog class="win" data-route="photos"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/out-of-lab</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
-<dialog class="win" data-route="contact"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/contact</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
-<script src="js/app.js?v=f000248c" defer></script>
-</body>
+
+<main id="main">
+<section id="about" class="hero wrap">
+  <div class="hero-text">
+    <p class="eyebrow"><span class="ko">경희대학교 컴퓨터공학 석사과정 / Visual AI Lab</span><span class="en">Visual AI Lab / Kyung Hee University</span></p>
+    <h1 class="name"><span class="ko">이강현</span><span class="en">Kanghyun Lee</span></h1>
+    <p class="lead"><span class="ko">Visual AI Lab(지도교수 김정욱) 소속의 경희대학교 컴퓨터공학 석사과정 학생입니다. <b>End-to-end 자율주행</b>, <b>3D Reconstruction</b>, <b>Multi-Task Learning</b>을 연구합니다.</span><span class="en">Computer Engineering M.S. student at Kyung Hee University (Visual AI Lab, advised by Prof. Jung Uk Kim). My work spans <b>end-to-end autonomous driving</b>, <b>3D reconstruction</b> and <b>multi-task learning</b>.</span></p>
+    <p class="sub"><span class="ko">학부에서 전자공학과 컴퓨터공학을 복수전공해 2026년에 졸업했고, 2025년 여름에는 ETRI Visual Intelligence Lab에서 연구 인턴으로 일했습니다.</span><span class="en">Before the M.S. I completed a double major in Electronics and Computer Engineering (class of 2026) and spent the summer of 2025 as a research intern at ETRI's Visual Intelligence Lab.</span></p>
+    <ul class="chips" aria-label="Research interests">
+      <li>E2E Autonomous Driving</li><li>3D Reconstruction</li><li>Multi-Task Learning</li><li>Test-Time Adaptation</li><li>Explainable AI</li>
+    </ul>
+    <p class="links">
+      <a class="btn" href="mailto:khlee01@khu.ac.kr"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="ko">이메일</span><span class="en">Email</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/kanghyun-lee-32a9a9375" rel="noopener"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/><rect x="5" y="9.5" width="3" height="9" fill="var(--surface)"/><rect x="5" y="5" width="3" height="3" fill="var(--surface)"/><path d="M10.5 9.5h2.8v1.3c.5-.9 1.5-1.5 2.9-1.5 2.4 0 3.3 1.5 3.3 3.8v5.4h-3v-4.8c0-1.1-.4-1.8-1.4-1.8s-1.6.7-1.6 1.8v4.8h-3z" fill="var(--surface)"/></svg>LinkedIn</a>
+    </p>
+  </div>
+  <figure class="portrait"><img src="assets/img/portrait.webp" width="440" height="587" alt="이강현 사진 / Photo of Kanghyun Lee"></figure>
+</section>
+
+<section id="news" class="sec wrap reveal">
+  <h2 class="h2"><span class="ko">소식</span><span class="en">News</span></h2>
+  <ul class="rows">
+    <li><time><span class="ko">2026.11</span><span class="en">Nov 2026</span></time><p><span class="ko"><b>ICASSP 2027</b> 학회 리뷰어 (4편 심사)</span><span class="en">Reviewer for <b>ICASSP 2027</b> (4 papers reviewed).</span></p></li>
+    <li><time><span class="ko">2026.06</span><span class="en">Jun 2026</span></time><p><span class="ko"><b>IEEE TCSVT</b> 저널 리뷰어 (1편 심사)</span><span class="en">Reviewer for <b>IEEE TCSVT</b> (1 paper reviewed).</span></p></li>
+    <li><time><span class="ko">2026.03</span><span class="en">Mar 2026</span></time><p><span class="ko">경희대학교 컴퓨터공학 <b>석사과정</b> 입학 (Visual AI Lab)</span><span class="en">Started the <b>M.S.</b> in Computer Engineering at Kyung Hee University (Visual AI Lab).</span></p></li>
+    <li><time><span class="ko">2026.03</span><span class="en">Mar 2026</span></time><p><span class="ko"><b>우수 학부 졸업생 장학금</b> (경희대학교)</span><span class="en"><b>Outstanding Undergraduate Alumni Scholarship</b> (Kyung Hee University).</span></p></li>
+    <li><time><span class="ko">2026.02</span><span class="en">Feb 2026</span></time><p><span class="ko">전자공학·컴퓨터공학 복수전공으로 학사 졸업</span><span class="en">Graduated with a B.S. in Electronics and Computer Engineering (double major).</span></p></li>
+    <li><time><span class="ko">2025.10</span><span class="en">Oct 2025</span></time><p><span class="ko"><b>특허 출원</b> (10-2025-0154484)</span><span class="en"><b>Patent filed</b> (10-2025-0154484).</span></p></li>
+    <li><time><span class="ko">2025.07</span><span class="en">Jul 2025</span></time><p><span class="ko"><b>ETRI</b> Visual Intelligence Lab 하계 연구 인턴 (2025.08까지)</span><span class="en">Summer research intern at the <b>ETRI</b> Visual Intelligence Lab (until Aug 2025).</span></p></li>
+    <li><time><span class="ko">2025.02</span><span class="en">Feb 2025</span></time><p><span class="ko"><b>KSC 2024</b> 학부 부문 최우수논문상 (Codebook-NeRF)</span><span class="en"><b>Best Paper Award</b>, undergraduate division, <b>KSC 2024</b> (Codebook-NeRF).</span></p></li>
+    <li><time><span class="ko">2023.11</span><span class="en">Nov 2023</span></time><p><span class="ko"><b>KHU Hackathon 2023</b> 최우수상(2위) 및 인기상</span><span class="en"><b>Top Excellence Award (2nd place)</b> and <b>People's Choice Award</b>, KHU Hackathon 2023.</span></p></li>
+  </ul>
+</section>
+
+<section id="publications" class="sec wrap reveal">
+  <h2 class="h2"><span class="ko">논문</span><span class="en">Publications</span></h2>
+  <p class="legend"><span class="ko">* 공동 1저자 · † 교신저자</span><span class="en">* equal contribution · † corresponding author</span></p>
+  <h3 class="h3 first"><span class="ko">국제</span><span class="en">International</span></h3>
+  <ul class="uv" aria-label="Under review">
+    <li><span class="venue">CVPR 27</span><span class="state"><span class="ko">심사 중</span><span class="en">Under review</span></span></li>
+    <li><span class="venue">CVPR 27</span><span class="state"><span class="ko">심사 중</span><span class="en">Under review</span></span></li>
+    <li><span class="venue">ICASSP 27</span><span class="state"><span class="ko">심사 중</span><span class="en">Under review</span></span></li>
+  </ul>
+    <h3 class="h3"><span class="ko">국내</span><span class="en">Domestic</span></h3>
+  <div class="pubs">
+    <article class="pub">
+      <div class="fig"><img src="assets/img/pub-bmk-fall.webp" width="800" height="413" loading="lazy" alt="논문 그림: 3DGS 객체 모델링 / Paper figure: 3DGS object modeling"></div>
+      <div class="pub-body">
+        <p class="badges"><span class="venue">KIBME Fall 2025</span></p>
+        <h3 class="pt"><span class="ko">3차원 객체 모델링을 위한 3D Gaussian Splatting 기반 Segmentation Loss 및 Gaussian Pruning 방법</span><span class="en">Segmentation loss and Gaussian pruning based on 3D Gaussian Splatting for 3D object modeling</span><span class="orig en" lang="ko">3차원 객체 모델링을 위한 3D Gaussian Splatting 기반 Segmentation Loss 및 Gaussian Pruning 방법</span></h3>
+        <p class="pa"><span class="ko">이수호, <b class="me">이강현</b>, 홍의택, 김규헌†</span><span class="en">Suho Lee, <b class="me">Kanghyun Lee</b>, Uitaek Hong, Kyuheon Kim†</span></p>
+        <p class="pv"><span class="ko">한국방송·미디어공학회 추계학술대회, 2025</span><span class="en">KIBME Fall Conference, 2025</span></p>
+      </div>
+    </article>
+    <article class="pub">
+      <div class="fig"><img src="assets/img/pub-ieie.webp" width="800" height="336" loading="lazy" alt="논문 그림: 시각 전문가 라우팅 구조 / Paper figure: visual expert routing"></div>
+      <div class="pub-body">
+        <p class="badges"><span class="venue">IEIE Fall 2025</span></p>
+        <h3 class="pt"><span class="ko">멀티 태스크 학습을 위한 효과적인 시각 전문가 라우팅 기법</span><span class="en">Effective visual expert routing for multi-task learning</span><span class="orig en" lang="ko">멀티 태스크 학습을 위한 효과적인 시각 전문가 라우팅 기법</span></h3>
+        <p class="pa"><span class="ko"><b class="me">이강현</b>, 배유석, 한동현</span><span class="en"><b class="me">Kanghyun Lee</b>, Yuseok Bae, Donghyun Han</span></p>
+        <p class="pv"><span class="ko">대한전자공학회 추계학술대회, 2025</span><span class="en">IEIE Fall Conference, 2025</span></p>
+      </div>
+    </article>
+    <article class="pub">
+      <div class="fig"><img src="assets/img/pub-bmk-summer.webp" width="800" height="277" loading="lazy" alt="논문 그림: 자유시점 비디오 스트리밍 / Paper figure: free-viewpoint video streaming"></div>
+      <div class="pub-body">
+        <p class="badges"><span class="venue">KIBME Summer 2025</span></p>
+        <h3 class="pt"><span class="ko">빠르게 움직이는 객체에 강인한 실시간 Free-Viewpoint Videos 스트리밍 모델 연구</span><span class="en">Real-time free-viewpoint video streaming model robust to fast-moving objects</span><span class="orig en" lang="ko">빠르게 움직이는 객체에 강인한 실시간 Free-Viewpoint Videos 스트리밍 모델 연구</span></h3>
+        <p class="pa"><span class="ko"><b class="me">이강현</b>, 김정욱†</span><span class="en"><b class="me">Kanghyun Lee</b>, Jung Uk Kim†</span></p>
+        <p class="pv"><span class="ko">한국방송·미디어공학회 하계학술대회, 2025</span><span class="en">KIBME Summer Conference, 2025</span></p>
+      </div>
+    </article>
+    <article class="pub">
+      <div class="fig"><img src="assets/img/pub-ksc.webp" width="800" height="368" loading="lazy" alt="논문 그림: Codebook-NeRF 구조 / Paper figure: Codebook-NeRF"></div>
+      <div class="pub-body">
+        <p class="badges"><span class="venue">KSC 2024</span><span class="award"><span class="ko">최우수논문상</span><span class="en">Best Paper Award</span></span></p>
+        <h3 class="pt"><span class="ko">Codebook-NeRF: 코드북 기반의 NeRF 해상도 개선</span><span class="en">Codebook-NeRF: codebook-based NeRF resolution improvement</span><span class="orig en" lang="ko">Codebook-NeRF: 코드북 기반의 NeRF 해상도 개선</span></h3>
+        <p class="pa"><span class="ko"><b class="me">이강현*</b>, 최성준*, 김정욱†</span><span class="en"><b class="me">Kanghyun Lee*</b>, Seongjun Choi*, Jung Uk Kim†</span></p>
+        <p class="pv"><span class="ko">한국소프트웨어종합학술대회 (KSC), 2024</span><span class="en">Korea Software Congress (KSC), 2024</span></p>
+      </div>
+    </article>
+  </div>
+  <h3 class="h3"><span class="ko">특허</span><span class="en">Patent</span></h3>
+  <ul class="rows">
+    <li><time><span class="ko">2025.10</span><span class="en">Oct 2025</span></time><p><span class="ko">객체 움직임에 적응적인 실시간 자유 시점 비디오 스트리밍 방법 및 그 장치</span><span class="en">Real-time free-viewpoint video streaming method and apparatus adaptive to object motion</span><span class="orig en" lang="ko">객체 움직임에 적응적인 실시간 자유 시점 비디오 스트리밍 방법 및 그 장치</span><span class="muted"><span class="ko">출원번호 10-2025-0154484 · 발명자 김정욱, <b class="me">이강현</b>, 윤기민, 배유석 · 출원 (심사 중)</span><span class="en">Application no. 10-2025-0154484 · Inventors: Jung Uk Kim, <b class="me">Kanghyun Lee</b>, Kimin Yun, Yuseok Bae · Filed (under examination)</span></span></p></li>
+  </ul>
+</section>
+
+<section id="experience" class="sec wrap reveal">
+  <h2 class="h2"><span class="ko">경력·학력</span><span class="en">Experience &amp; Education</span></h2>
+  <div class="cols">
+    <div>
+      <h3 class="label"><span class="ko">연구 경력</span><span class="en">Research experience</span></h3>
+      <ol class="tl">
+        <li><p class="when">2024.03 – <span class="ko">현재</span><span class="en">present</span></p>
+          <p class="org">Visual AI Lab, <span class="ko">경희대학교</span><span class="en">Kyung Hee University</span></p>
+          <p class="role"><span class="ko">대학원 연구원 (2026.02까지 학부연구생)</span><span class="en">Graduate researcher (undergraduate researcher until 2026.02)</span></p>
+          <ul class="det">
+            <li><span class="ko">NAVSIM 벤치마크 궤적 계획 (End-to-end 자율주행)</span><span class="en">Trajectory planning on the NAVSIM benchmark (end-to-end autonomous driving)</span></li>
+            <li><span class="ko">새 태스크로의 효율적 Multi-Task 적응</span><span class="en">Efficient multi-task adaptation to new tasks</span></li>
+            <li><span class="ko">NeRF 해상도 개선, 3DGS 기반 자유시점 비디오 스트리밍</span><span class="en">NeRF resolution improvement; 3DGS-based free-viewpoint video streaming</span></li>
+            <li><span class="ko">국가 R&amp;D 과제(과기정통부/IITP, 자기개선·역량인지 학습) 참여</span><span class="en">National R&amp;D project (MSIT/IITP, self-improving and capability-aware learning)</span></li>
+          </ul></li>
+        <li><p class="when">2025.07 – 2025.08</p>
+          <p class="org">ETRI Visual Intelligence Lab <span class="ko">(대전)</span><span class="en">(Daejeon)</span></p>
+          <p class="role"><span class="ko">하계 연구 인턴</span><span class="en">Summer research intern</span></p>
+          <ul class="det"><li><span class="ko">비전 Multi-Task Learning: 시각 전문가 라우팅 (대한전자공학회 발표)</span><span class="en">Vision multi-task learning with visual expert routing (presented at IEIE)</span></li></ul></li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="label"><span class="ko">학력</span><span class="en">Education</span></h3>
+      <ol class="tl">
+        <li><p class="when">2026.03 – <span class="ko">현재</span><span class="en">present</span></p>
+          <p class="org"><span class="ko">경희대학교 (용인)</span><span class="en">Kyung Hee University (Yongin)</span></p>
+          <p class="role"><span class="ko">컴퓨터공학 석사과정</span><span class="en">M.S. in Computer Engineering</span></p>
+          <p class="det1"><span class="ko">Visual AI Lab · 지도교수 김정욱</span><span class="en">Visual AI Lab · Advisor: Prof. Jung Uk Kim</span></p></li>
+        <li><p class="when">2020.03 – 2026.02</p>
+          <p class="org"><span class="ko">경희대학교 (용인)</span><span class="en">Kyung Hee University (Yongin)</span></p>
+          <p class="role"><span class="ko">전자공학 + 컴퓨터공학 학사 (복수전공)</span><span class="en">B.S. in Electronics Engineering and Computer Engineering (double major)</span></p>
+          <p class="det1">GPA 3.96 / 4.3</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="awards" class="sec wrap reveal">
+  <h2 class="h2"><span class="ko">수상·학술 봉사·기술</span><span class="en">Awards, Service &amp; Skills</span></h2>
+  <div class="cols">
+    <div>
+      <h3 class="label"><span class="ko">수상·장학</span><span class="en">Honors &amp; awards</span></h3>
+      <ul class="rows tight">
+        <li><time><span class="ko">2026.03</span><span class="en">Mar 2026</span></time><p><span class="ko"><b>우수 학부 졸업생 장학금</b> (전액, 졸업 시까지) · 경희대학교</span><span class="en"><b>Outstanding Undergraduate Alumni Scholarship</b> (full tuition, until graduation) · Kyung Hee University</span></p></li>
+        <li><time><span class="ko">2025.02</span><span class="en">Feb 2025</span></time><p><span class="ko"><b>학부 부문 최우수논문상</b> (포스터 세션) · KSC 2024</span><span class="en"><b>Best Paper Award</b>, undergraduate division (poster session) · KSC 2024</span></p></li>
+        <li><time><span class="ko">2024</span><span class="en">2024</span></time><p><span class="ko"><b>주니어 연구 장학금</b> (SW중심대학사업) · 경희대학교</span><span class="en"><b>Junior Scholar Research Scholarship</b> (SW-Centered University Program) · Kyung Hee University</span></p></li>
+        <li><time><span class="ko">2023.11</span><span class="en">Nov 2023</span></time><p><span class="ko"><b>최우수상(2위) 및 인기상</b> · KHU Hackathon 2023</span><span class="en"><b>Top Excellence Award (2nd place) and People's Choice Award</b> · KHU Hackathon 2023</span></p></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="label"><span class="ko">학술 봉사</span><span class="en">Academic service</span></h3>
+      <ul class="rows tight">
+        <li><time><span class="ko">2026.11</span><span class="en">Nov 2026</span></time><p><span class="ko">ICASSP 2027 학회 리뷰어 (4편 심사)</span><span class="en">Conference reviewer, ICASSP 2027 (4 papers reviewed)</span></p></li>
+        <li><time><span class="ko">2026.06</span><span class="en">Jun 2026</span></time><p><span class="ko">IEEE TCSVT 저널 리뷰어 (1편 심사)</span><span class="en">Journal reviewer, IEEE TCSVT (1 paper reviewed)</span></p></li>
+      </ul>
+      <h3 class="label"><span class="ko">기술</span><span class="en">Skills</span></h3>
+      <ul class="chips plain">
+        <li>Python</li><li>C++</li><li>PyTorch</li><li>NumPy</li><li>OpenCV</li><li>Linux</li><li>Git/GitHub</li><li>Docker</li><li>LaTeX</li>
+      </ul>
+      <p class="muted small"><span class="ko">언어: 한국어, 영어</span><span class="en">Languages: Korean, English</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="ai-works" class="sec wrap reveal">
+  <h2 class="h2">AI Works</h2>
+  <p class="sub"><span class="ko">AI 코딩 에이전트와 함께 만든 것들입니다.</span><span class="en">Things I build with AI coding agents.</span></p>
+  <div class="works">
+    <a class="work" href="AI-works/3Dhomepage/">
+      <img src="assets/img/ai-3d.webp" width="800" height="500" loading="lazy" alt="3D 홈페이지 첫 화면 / First screen of the 3D homepage">
+      <div class="wb">
+        <h3 class="wt"><span class="ko">3D 홈페이지</span><span class="en">3D homepage</span></h3>
+        <p class="wd"><span class="ko">복셀 디오라마로 만든 홈페이지. 물체를 누르면 소개·연구·사진 창이 열립니다.</span><span class="en">A voxel-diorama homepage: click an object to open the about, research and photo windows.</span></p>
+        <p class="ws ok"><span class="ko">바로 열기 →</span><span class="en">Open →</span></p>
+      </div>
+    </a>
+    <div class="work static">
+      <img src="assets/img/game-2.webp" width="960" height="540" loading="lazy" alt="게임 큰 화면: 히든 워드 힌트 보드 / Game big screen: hidden-word hint board">
+      <div class="wb">
+        <h3 class="wt"><span class="ko">팀 대항 게임 사이트</span><span class="en">Team game site</span></h3>
+        <p class="wd"><span class="ko">모임용 팀 대항 게임. 큰 화면 하나와 참여자 휴대폰으로 진행합니다. 게임 2개(1장 1절 성경 맞히기, 히든 워드: 단어 맞히기 팀전), Node.js + Socket.IO, 같은 와이파이 또는 인터넷 모드.</span><span class="en">Team games for gatherings, played on one big screen and the players' phones. Two games (a Bible first-verse quiz and a team word-guessing game), built with Node.js and Socket.IO, playable over local Wi-Fi or the internet.</span></p>
+        <p class="ws"><span class="ko">실행할 때만 접속할 수 있습니다</span><span class="en">Online only while it is running</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="life" class="sec wrap reveal"><h2 class="h2"><span class="ko">연구실 밖</span><span class="en">Outside the Lab</span></h2>
+  <div class="statcard">
+    <div class="sc-l">
+      <p class="eyebrow"><span class="ko">SFC 경기중부지역 · 총무 2024.01–2026.01</span><span class="en">SFC Gyeonggi-Central · General Secretary 2024.01–2026.01</span></p>
+      <p class="big">400<small><span class="ko">명 (중고등학생)</span><span class="en"> secondary-school students</span></small></p>
+      <dl class="mini"><div><dt class="mono"><span class="ko">수련회</span><span class="en">retreats</span></dt><dd>2<small> × 3<span class="ko">일</span><span class="en"> days</span></small></dd></div><div><dt class="mono"><span class="ko">스태프</span><span class="en">staff</span></dt><dd>50</dd></div></dl>
+    </div>
+    <div class="sc-r">
+      <p class="eyebrow"><span class="ko">사진 11장 · 월별 촬영 수 (2026)</span><span class="en">11 photos · taken per month (2026)</span></p>
+      <ol class="bars" aria-label="Photos taken per month, 2026: Mar 5, Jul 1, Sep 2, Oct 2, Dec 1"><li class="peak" style="--h:100%"><span class="bv mono">5</span><i></i><span class="bl mono">Mar</span></li><li style="--h:0%"><span class="bv mono">·</span><i></i><span class="bl mono">Apr</span></li><li style="--h:0%"><span class="bv mono">·</span><i></i><span class="bl mono">May</span></li><li style="--h:0%"><span class="bv mono">·</span><i></i><span class="bl mono">Jun</span></li><li style="--h:20%"><span class="bv mono">1</span><i></i><span class="bl mono">Jul</span></li><li style="--h:0%"><span class="bv mono">·</span><i></i><span class="bl mono">Aug</span></li><li style="--h:40%"><span class="bv mono">2</span><i></i><span class="bl mono">Sep</span></li><li style="--h:40%"><span class="bv mono">2</span><i></i><span class="bl mono">Oct</span></li><li style="--h:0%"><span class="bv mono">·</span><i></i><span class="bl mono">Nov</span></li><li style="--h:20%"><span class="bv mono">1</span><i></i><span class="bl mono">Dec</span></li></ol>
+    </div>
+  </div>
+  <div class="two">
+    <div><p class="hobby"><span class="ko"><b>취미는 사진입니다.</b> Nikon COOLPIX S610으로 찍은 사진 11장 중 일부입니다. 더 많은 사진은 <a href="AI-works/3Dhomepage/#photos">3D 홈페이지</a>에 있습니다.</span><span class="en"><b>My hobby is photography.</b> A selection from 11 photos taken with a Nikon COOLPIX S610. More on the <a href="AI-works/3Dhomepage/#photos">3D homepage</a>.</span></p><p class="sfcnote"><span class="ko"><b>SFC (Student For Christ), 경희대학교 · 회장</b> (2024.03–2026.02) - 회원을 늘리고 요건을 갖춰 중앙동아리로 승격시켰습니다.</span><span class="en"><b>President, SFC (Student For Christ), Kyung Hee University</b> (Mar 2024 – Feb 2026) - grew the membership and met the requirements for official central-club status.</span></p></div>
+    <figure class="sfcph"><img src="assets/img/life/sfc1_t.webp" width="360" height="480" loading="lazy" decoding="async" alt="Collage of six photos from SFC activities"><figcaption class="mono"><span class="ko">SFC 활동</span><span class="en">SFC activities</span></figcaption></figure>
+  </div>
+  <div class="stripwrap"><div class="strip" tabindex="0" role="region" aria-label="Photos"><figure class="ph "><button type="button" class="phb" data-full="assets/img/life/p10.webp" data-cap="2026-10-20" aria-label="Open photo 1"><img src="assets/img/life/p10_t.webp" width="720" height="540" loading="lazy" decoding="async" alt="Photo 1, taken 2026-10-20"></button><figcaption class="mono"><span class="ko">2026.10.20</span><span class="en">20 Oct 2026</span></figcaption></figure><figure class="ph "><button type="button" class="phb" data-full="assets/img/life/p09.webp" data-cap="2026-10-15" aria-label="Open photo 2"><img src="assets/img/life/p09_t.webp" width="720" height="540" loading="lazy" decoding="async" alt="Photo 2, taken 2026-10-15"></button><figcaption class="mono"><span class="ko">2026.10.15</span><span class="en">15 Oct 2026</span></figcaption></figure><figure class="ph "><button type="button" class="phb" data-full="assets/img/life/p08.webp" data-cap="2026-09-12" aria-label="Open photo 3"><img src="assets/img/life/p08_t.webp" width="720" height="540" loading="lazy" decoding="async" alt="Photo 3, taken 2026-09-12"></button><figcaption class="mono"><span class="ko">2026.09.12</span><span class="en">12 Sep 2026</span></figcaption></figure><figure class="ph "><button type="button" class="phb" data-full="assets/img/life/p07.webp" data-cap="2026-09-04" aria-label="Open photo 4"><img src="assets/img/life/p07_t.webp" width="540" height="720" loading="lazy" decoding="async" alt="Photo 4, taken 2026-09-04"></button><figcaption class="mono"><span class="ko">2026.09.04</span><span class="en">4 Sep 2026</span></figcaption></figure><figure class="ph "><button type="button" class="phb" data-full="assets/img/life/p01.webp" data-cap="2026-03-20" aria-label="Open photo 5"><img src="assets/img/life/p01_t.webp" width="540" height="720" loading="lazy" decoding="async" alt="Photo 5, taken 2026-03-20"></button><figcaption class="mono"><span class="ko">2026.03.20</span><span class="en">20 Mar 2026</span></figcaption></figure><figure class="ph "><button type="button" class="phb" data-full="assets/img/life/p03.webp" data-cap="2026-03-20" aria-label="Open photo 6"><img src="assets/img/life/p03_t.webp" width="720" height="540" loading="lazy" decoding="async" alt="Photo 6, taken 2026-03-20"></button><figcaption class="mono"><span class="ko">2026.03.20</span><span class="en">20 Mar 2026</span></figcaption></figure><figure class="ph "><button type="button" class="phb" data-full="assets/img/life/p05.webp" data-cap="2026-03-20" aria-label="Open photo 7"><img src="assets/img/life/p05_t.webp" width="540" height="720" loading="lazy" decoding="async" alt="Photo 7, taken 2026-03-20"></button><figcaption class="mono"><span class="ko">2026.03.20</span><span class="en">20 Mar 2026</span></figcaption></figure></div>
+  <div class="sbtns"><button type="button" class="tbtn" data-strip="-1" aria-label="Scroll left">←</button><button type="button" class="tbtn" data-strip="1" aria-label="Scroll right">→</button></div></div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <p>© 2026 <span class="ko">이강현</span><span class="en">Kanghyun Lee</span></p>
+  <p class="muted small"><span class="ko">최종 수정 <time datetime="2026-12-16" data-updated>2026년 12월 16일</time></span><span class="en">Last updated <time datetime="2026-12-16" data-updated-en>16 Dec 2026</time></span></p>
+</footer>
+<script src="assets/js/site.js" defer></script>
+<dialog class="lb" id="lb" aria-label="Photo viewer"><div class="lbin"><img id="lbimg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><p id="lbcap" class="mono"></p><button type="button" class="tbtn lbx" data-act="close" aria-label="Close photo">✕</button><button type="button" class="tbtn lbp" data-act="prev" aria-label="Previous photo">←</button><button type="button" class="tbtn lbn" data-act="next" aria-label="Next photo">→</button></div></dialog></body>
 </html>
