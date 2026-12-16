@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이강현 | 자율주행·3D 재구성 연구, 사진</title>
-<meta name="description" content="이강현의 홈페이지. 자율주행과 3D 재구성을 연구하는 대학원생, 취미는 사진 찍기.">
-<meta property="og:title" content="이강현 · Kanghyun Lee"><meta property="og:image" content="https://totokangto.github.io/AI-works/3Dhomepage/img/hero-poster.webp?v=8116b151"><meta name="twitter:card" content="summary_large_image">
+<title>Kanghyun Lee | Autonomous driving, 3D reconstruction, photography</title>
+<meta name="description" content="Homepage of Kanghyun Lee, graduate researcher in autonomous driving and 3D reconstruction. Hobby: photography.">
+<meta property="og:title" content="이강현 · Kanghyun Lee"><meta property="og:image" content="https://totokangto.github.io/AI-works/3Dhomepage/img/hero-poster.webp?v=ceb804c2"><meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=327f85d5">
+<link rel="stylesheet" href="css/site.css?v=a09cf1a6">
 <script>try{var q=new URLSearchParams(location.search),t=q.get('theme')||localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a id="skip" class="skip" href="#nav">본문으로 건너뛰기</a>
-<img class="poster poster-dark" src="img/hero-poster-dark.webp?v=8116b151" alt="" aria-hidden="true"><img class="poster poster-light" src="img/hero-poster-light.webp?v=4812a581" alt="" aria-hidden="true">
-<canvas id="scene" role="img" aria-label="자율주행 자동차와 카메라가 있는 복셀 디오라마"></canvas>
+<a id="skip" class="skip" href="#nav">Skip to content</a>
+<img class="poster poster-dark" src="img/hero-poster-dark.webp?v=ceb804c2" alt="" aria-hidden="true"><img class="poster poster-light" src="img/hero-poster-light.webp?v=4e2c121b" alt="" aria-hidden="true">
+<canvas id="scene" role="img" aria-label="Voxel diorama with a self-driving car and a camera"></canvas>
 <header class="top">
-  <button class="brand" id="brand" type="button" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="9" width="18" height="8" fill="currentColor"/><rect x="6" y="5" width="10" height="5" fill="currentColor"/><rect x="4" y="17" width="4" height="3" fill="currentColor"/><rect x="14" y="17" width="4" height="3" fill="currentColor"/></svg><span id="brand-name">이강현 · Kanghyun Lee</span></button>
+  <button class="brand" id="brand" type="button" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.5 16V12.2c0-.8.5-1.4 1.2-1.6L6 9.7 8.2 6.2c.3-.5.9-.8 1.5-.8h5.1c.6 0 1.2.3 1.5.8l2.2 3.5 2.9.8c.7.2 1.1.8 1.1 1.5V16c0 .5-.4.9-.9.9H2.4c-.5 0-.9-.4-.9-.9zM8.4 9.6h3.1V6.9H9.9zM13 9.6h4l-1.7-2.7H13z"/><circle cx="7" cy="17" r="2.7" fill="currentColor" stroke="var(--win,#fff)" stroke-width="1.2"/><circle cx="17" cy="17" r="2.7" fill="currentColor" stroke="var(--win,#fff)" stroke-width="1.2"/><circle cx="7" cy="17" r="1" fill="var(--win,#fff)"/><circle cx="17" cy="17" r="1" fill="var(--win,#fff)"/></svg><span id="brand-name">Kanghyun Lee</span></button>
   <nav id="nav" class="sr-nav" aria-label="Pages">
-    <a href="./#about" data-route="about">소개</a><a href="./#research" data-route="research">연구</a><a href="./#ai" data-route="ai">AI 활용</a><a href="./#photos" data-route="photos">사진</a><a href="./#contact" data-route="contact">연락</a>
+    <a href="./#about" data-route="about">About me</a><a href="./#research" data-route="research">Research</a><a href="./#ai" data-route="ai">AI Works</a><a href="./#photos" data-route="photos">Out of Lab</a><a href="./#contact" data-route="contact">Contact</a>
   </nav>
-  <div class="tools"><button id="lang" type="button" aria-label="EN: Switch to English">EN</button><button id="theme" type="button" aria-label="Toggle light / dark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button></div>
+  <div class="tools"><button id="lang" type="button" aria-label="한국어: 한국어로 보기">한국어</button><button id="theme" type="button" aria-label="Toggle light / dark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button></div>
 </header>
 <p id="shout" class="shout"><span id="shout-pre"></span><a id="shout-link" href="https://www.craftz.dog/" target="_blank" rel="noopener noreferrer"></a><span id="shout-post"></span></p>
-<p id="hint" class="hint">물체 위에 올려 보세요. 눌러서 열립니다.</p>
+<p id="hint" class="hint">Hover over an object. Click to open it.</p>
 <div id="tip" class="tip" hidden></div>
 <noscript><div class="noscript"><h1>이강현 · Kanghyun Lee</h1><p>Graduate researcher in autonomous driving and 3D reconstruction. / 자율주행과 3D 재구성을 연구하는 대학원생.</p><p><a href="mailto:khlee01@khu.ac.kr">khlee01@khu.ac.kr</a> · <a href="https://www.linkedin.com/in/kanghyun-lee-32a9a9375">LinkedIn</a></p><p>This site needs JavaScript. / 이 사이트는 JavaScript가 필요합니다.</p></div></noscript>
 <dialog class="win egg" id="egg"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/bass</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
@@ -32,6 +32,6 @@
 <dialog class="win" data-route="ai"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/ai-works</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
 <dialog class="win" data-route="photos"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/out-of-lab</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
 <dialog class="win" data-route="contact"><div class="shadow"><div class="frame"><div class="bar"><span class="prompt"><span class="prompt-text">~/contact</span><i class="cur" aria-hidden="true"></i></span><button class="x" type="button">×</button></div><div class="body"></div></div></div></dialog>
-<script src="js/app.js?v=9bebac8a" defer></script>
+<script src="js/app.js?v=d39c7856" defer></script>
 </body>
 </html>
