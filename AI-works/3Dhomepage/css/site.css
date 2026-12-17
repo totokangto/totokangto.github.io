@@ -195,3 +195,10 @@ body:has(dialog[open]) .shout{display:none}
 .pv-t[aria-current="true"]{opacity:1;border:2px solid var(--accent)}
 .pv-hero:focus-visible,.pv-t:focus-visible,.pv-prev:focus-visible,.pv-next:focus-visible,.pv-strip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:600px){.pv-main{grid-template-columns:1fr 1fr;grid-template-areas:"h h" "p n"}.pv-hero{grid-area:h;max-height:none}.pv-prev{grid-area:p;justify-self:start}.pv-next{grid-area:n;justify-self:end}}
+/* P3 (2026-12-17): AI Works - game card (no link, 2 screenshots) + heading/description gap */
+.work.nolink{cursor:default}
+.work .thumb.multi{display:grid;gap:2px;background:var(--line)}
+.work .thumb.multi .fig{aspect-ratio:16/9;object-fit:cover}
+.wd.tech,.wd.note{color:var(--muted)}
+dialog[data-route=ai] .wt{padding-top:4px}
+dialog[data-route=ai] .wbody>.wt+.wd{margin-top:2px}
