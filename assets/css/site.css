@@ -266,3 +266,17 @@ a.work:hover{text-decoration:none;color:var(--text);border-color:var(--accent);t
 .lbin{touch-action:pan-y}
 @media (max-width:760px){.pa-g{grid-template-columns:repeat(3,minmax(0,1fr))}.pa-tab{padding:8px 8px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.pa-t img{transition:none!important}.pa-t:hover img{transform:none}}
+
+/* P7: header buttons share one face; language switcher shows both languages, the current one filled */
+.tools{align-items:center}
+.tbtn{font:600 13px/1 var(--sans)}
+.tbtn:focus-visible,.lsb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* P7 FIX1: language control = two real buttons; each button is a 44 x 44 (min) hit area, the visible pill inside stays compact (32 px) */
+.lang-seg{display:inline-flex;align-items:center}
+.lsb{display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;font:600 13px/1 var(--sans);color:var(--muted)}
+.lsb .lsi{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:32px;min-width:44px;padding:0 10px;border:1px solid var(--line);background:var(--surface);transition:border-color .15s ease,background-color .15s ease}
+#lang-ko .lsi{border-radius:8px 0 0 8px;min-width:58px}
+#lang-en .lsi{border-radius:0 8px 8px 0;border-left:0}
+.lsb:hover .lsi{border-color:var(--accent)}
+.lsb[aria-pressed="true"]{color:var(--badge-ink)}
+.lsb[aria-pressed="true"] .lsi{background:var(--badge-bg)}
