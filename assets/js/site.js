@@ -51,81 +51,139 @@
   mark();
 })();
 
-/* Outside the Lab: photo viewer (hero + thumbnail strip grouped by month, "n / N") + lightbox (dialog). Progressive: without JS the first photo and all thumbnails still show. */
+/* Outside the Lab: two camera albums (Nikon first), year-grouped square grid, detail view (dialog).
+   Progressive: without JS both albums are plain grids with every photo; markup is generated from photos manifest by build_p6.py. */
 (function () {
   var pv = document.getElementById('pv');
   if (!pv) return;
-  var ts = [].slice.call(pv.querySelectorAll('.pv-t'));
-  var img = document.getElementById('pvimg'), gEl = document.getElementById('pvg'), dEl = document.getElementById('pvd'), nEl = document.getElementById('pvn');
-  var strip = document.getElementById('pvstrip');
+  var html = document.documentElement;
   var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
-  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var cur = 0, ready = false;
+  var tabs = [].slice.call(pv.querySelectorAll('.pa-tab')), panels = [].slice.call(pv.querySelectorAll('.pa-panel'));
+  var more = pv.querySelector('.pa-more');
+  var LIMIT = 12, cur = 0, expanded = false, items = [], at = 0, opener = null, pushed = false, skipPop = false;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function dateHtml(d) {
-    var p = d.split('-'), m = +p[1], dd = +p[2];
-    return '<span class="ko">' + p[0] + '.' + p[1] + '.' + p[2] + '</span><span class="en">' + dd + ' ' + M[m - 1] + ' ' + p[0] + '</span>';
+  function lang() { return html.getAttribute('data-lang') === 'ko' ? 'ko' : 'en'; }
+  function tilesOf(p) { return [].slice.call(p.querySelectorAll('.pa-t')); }
+  pv.classList.add('pa-js');
+
+  function apply() {
+    panels.forEach(function (p, k) {
+      p.hidden = k !== cur;
+      var t = tilesOf(p), cut = !expanded && t.length > LIMIT;
+      t.forEach(function (b, j) { b.parentNode.hidden = cut && j >= LIMIT; });
+      [].forEach.call(p.querySelectorAll('.pa-yr'), function (y) { y.hidden = !y.querySelector('li:not([hidden])'); });
+    });
+    tabs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === cur ? 'true' : 'false'); });
+    var n = tilesOf(panels[cur]).length;
+    more.hidden = n <= LIMIT;
+    more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    more.innerHTML = expanded
+      ? '<span class="ko">접기</span><span class="en">Show fewer</span>'
+      : '<span class="ko">전체 보기 (' + n + ')</span><span class="en">View all (' + n + ')</span>';
   }
-  function lang() { return document.documentElement.getAttribute('data-lang') === 'ko' ? 'ko' : 'en'; }
-  function plain(html) { var s = document.createElement('span'); s.innerHTML = html; var k = s.querySelector('.' + lang()); return k ? k.textContent : s.textContent; }
-  function show(i, scroll) {
-    cur = (i + ts.length) % ts.length;
-    var b = ts[cur], d = b.getAttribute('data-date'), g = b.parentNode.parentNode.querySelector('.pv-gl').innerHTML;
-    img.src = b.getAttribute('data-full'); img.alt = b.getAttribute('data-alt');
-    gEl.innerHTML = g; dEl.innerHTML = dateHtml(d); nEl.textContent = (cur + 1) + ' / ' + ts.length;
-    ts.forEach(function (x) { if (x === b) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
-    if (scroll) {
-      var l = b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
-      strip.scrollTo({ left: Math.max(0, l), behavior: reduce ? 'auto' : 'smooth' });
-    }
-    if (lb && lb.open) lbShow();
-  }
-  function lbShow() {
-    var b = ts[cur];
-    lbimg.src = b.getAttribute('data-full'); lbimg.alt = b.getAttribute('data-alt');
-    lbcap.textContent = plain(gEl.innerHTML) + '  ·  ' + plain(dEl.innerHTML) + '  ·  ' + (cur + 1) + ' / ' + ts.length;
-  }
-  ts.forEach(function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
-  pv.querySelector('.pv-prev').addEventListener('click', function () { show(cur - 1, true); });
-  pv.querySelector('.pv-next').addEventListener('click', function () { show(cur + 1, true); });
-  pv.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, true); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, true); }
+  tabs.forEach(function (b, k) {
+    b.addEventListener('click', function () { if (k === cur) return; cur = k; expanded = false; apply(); });
   });
-  var NAMES = {
-    en: { reg: 'Photos', prev: 'Previous photo', next: 'Next photo', hero: 'Open photo larger', strip: 'All photos by month', lb: 'Photo viewer', close: 'Close photo', th: function (i, n, d) { return 'Photo ' + i + ' of ' + n + ', ' + d; } },
-    ko: { reg: '사진', prev: '이전 사진', next: '다음 사진', hero: '사진 크게 보기', strip: '월별 전체 사진', lb: '사진 보기', close: '사진 닫기', th: function (i, n, d) { return '사진 ' + i + ' / ' + n + ', ' + d; } }
+  more.addEventListener('click', function () {
+    expanded = !expanded; apply();
+    if (!expanded) more.scrollIntoView({ block: 'nearest' });
+  });
+  pv.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.pa-yj a');
+    if (a) {
+      e.preventDefault();
+      var y = document.getElementById(a.getAttribute('href').slice(1));
+      if (!y) return;
+      if (y.hidden) { expanded = true; apply(); }
+      y.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      var h = y.querySelector('.pa-yh'); if (h) h.focus({ preventScroll: true });
+      return;
+    }
+    var b = e.target.closest && e.target.closest('.pa-t');
+    if (b && lb && lb.showModal) openAt(b);
+  });
+  apply();
+  if (!lb || !lb.showModal) return;
+
+  var T = {
+    en: { lb: 'Photo viewer', close: 'Close photo', prev: 'Previous photo', next: 'Next photo' },
+    ko: { lb: '사진 보기', close: '사진 닫기', prev: '이전 사진', next: '다음 사진' }
   };
   function names() {
-    var t = NAMES[lang()];
-    pv.setAttribute('aria-label', t.reg); strip.setAttribute('aria-label', t.strip);
-    pv.querySelector('.pv-prev').setAttribute('aria-label', t.prev); pv.querySelector('.pv-next').setAttribute('aria-label', t.next);
-    pv.querySelector('.pv-hero').setAttribute('aria-label', t.hero);
-    ts.forEach(function (b, i) { b.setAttribute('aria-label', t.th(i + 1, ts.length, b.getAttribute('data-date'))); });
-    if (lb) {
-      lb.setAttribute('aria-label', t.lb);
-      var c = lb.querySelector('[data-act=close]'), p = lb.querySelector('[data-act=prev]'), x = lb.querySelector('[data-act=next]');
-      if (c) c.setAttribute('aria-label', t.close); if (p) p.setAttribute('aria-label', t.prev); if (x) x.setAttribute('aria-label', t.next);
-    }
+    var t = T[lang()];
+    lb.setAttribute('aria-label', t.lb);
+    var c = lb.querySelector('[data-act=close]'), p = lb.querySelector('[data-act=prev]'), x = lb.querySelector('[data-act=next]');
+    if (c) c.setAttribute('aria-label', t.close); if (p) p.setAttribute('aria-label', t.prev); if (x) x.setAttribute('aria-label', t.next);
   }
   names();
-  var lbt = document.getElementById('lang-btn');
-  if (lbt) lbt.addEventListener('click', names);
-  show(0, false);
-  if (!lb || !lb.showModal) return;
-  var hero = pv.querySelector('.pv-hero'), last = null;
-  hero.addEventListener('click', function () { last = hero; lbShow(); lb.showModal(); });
+  function caption(b) {
+    var p = panels[cur], d = b.getAttribute('data-date').split('-').join('.');
+    return p.getAttribute('data-cam-' + lang()) + '  ·  ' + d + '  ·  ' + (at + 1) + ' / ' + items.length;
+  }
+  function show(k) {
+    at = (k + items.length) % items.length;
+    var b = items[at];
+    lbimg.src = b.getAttribute('data-full'); lbimg.alt = b.getAttribute('data-alt-' + lang());
+    lbcap.textContent = caption(b);
+    [at - 1, at + 1].forEach(function (j) { var n = items[(j + items.length) % items.length]; if (n && n !== b) (new Image()).src = n.getAttribute('data-full'); });
+  }
+  function openAt(b) {
+    items = tilesOf(panels[cur]); opener = b; show(items.indexOf(b));
+    lb.showModal();
+    try {
+      history.scrollRestoration = 'manual';
+      var st0 = history.state, st1 = {}; if (st0 && typeof st0 === 'object') for (var k0 in st0) st1[k0] = st0[k0];
+      st1.paM = Math.round(window.pageYOffset); history.replaceState(st1, '');
+      history.pushState({ pa: 1 }, ''); history.scrollRestoration = 'auto'; pushed = true;
+    } catch (e) { pushed = false; try { history.scrollRestoration = 'auto'; } catch (e2) { } }
+  }
   lb.addEventListener('click', function (e) {
     var a = e.target.getAttribute && e.target.getAttribute('data-act');
     if (a === 'close' || e.target === lb || e.target.classList.contains('lbin')) lb.close();
-    else if (a === 'prev') show(cur - 1, true);
-    else if (a === 'next') show(cur + 1, true);
+    else if (a === 'prev') show(at - 1);
+    else if (a === 'next') show(at + 1);
   });
   lb.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') show(cur - 1, true);
-    else if (e.key === 'ArrowRight') show(cur + 1, true);
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
   });
-  lb.addEventListener('close', function () { lbimg.removeAttribute('src'); if (last) last.focus(); });
-  var lbtn = document.getElementById('lang-btn');
-  if (lbtn) lbtn.addEventListener('click', function () { setTimeout(function () { if (lb.open) lbShow(); }, 0); });
+  /* swipe */
+  var swx = null, swy = 0;
+  lb.addEventListener('pointerdown', function (e) { swx = (e.pointerType === 'mouse' || e.target.closest('button')) ? null : e.clientX; swy = e.clientY; });
+  lb.addEventListener('pointerup', function (e) {
+    if (swx === null) return;
+    var dx = e.clientX - swx, dy = e.clientY - swy; swx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? at + 1 : at - 1);
+  });
+  /* N1b: nothing is undone afterwards. After the viewer's own history step the browser restores the scroll offset it saved for the
+     entry we return to (A); it is sensitive to the destination address fragment (codex: #life 4326/7162, #about 0/44, bare address
+     stays) and 'manual' on the destination entry suppresses it (measured 12 of 12). So A is 'manual' from just before pushState until
+     we are back on it; the new viewer entry (B) is 'auto' at once. History.scrollRestoration changes only the CURRENT entry and the
+     browser restores after the popstate handler returns, so A is given back two animation frames after the popstate that lands on it
+     (giving it back inside popstate moved the page 859-2788 px in 12 of 12 trials).
+     N2: who must give A back lives in A's own history state ({paM: scroll offset at open}), not in memory, so it survives a recreated
+     document (reload on the viewer entry, reload on A, leaving the site and coming back). Any popstate that lands on a state with paM
+     gives A back, clears the marker and, if the visitor arrived by his own step (the browser skipped its restoration), puts the page at
+     paM once. A document that STARTS on such a state (marker left by an earlier document) gives it back at once and lets the browser
+     restore. No listener on scroll, no timer that moves the page. */
+  function owned() { var st = history.state; return !!st && typeof st === 'object' && typeof st.paM === 'number' && history.scrollRestoration === 'manual'; }   // marker AND still 'manual': ownership ends by flipping the entry itself, no second replaceState
+  function giveBack() {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (owned()) { try { history.scrollRestoration = 'auto'; } catch (e) { } } }); });
+  }
+  if (owned()) { try { history.scrollRestoration = 'auto'; } catch (e) { } }
+  lb.addEventListener('close', function () {
+    lbimg.removeAttribute('src');
+    if (opener) opener.focus({ preventScroll: true });
+    if (pushed) { pushed = false; skipPop = true; history.back(); }
+  });
+  window.addEventListener('popstate', function () {
+    var own = skipPop; skipPop = false;
+    if (owned()) {
+      var y = history.state.paM; giveBack();
+      if (!own && !lb.open) { try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } }
+    }
+    if (!own && lb.open) { pushed = false; lb.close(); }
+  });
+  var lbt = document.getElementById('lang-btn');
+  if (lbt) lbt.addEventListener('click', function () { setTimeout(function () { names(); if (lb.open) show(at); }, 0); });
 })();
