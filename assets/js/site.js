@@ -9,21 +9,24 @@
     return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
   }
   var themeBtn = document.getElementById('theme-btn');
-  var langBtn = document.getElementById('lang-btn');
+  var langBtns = document.querySelectorAll('.lsb');
   function labels() {
     var en = root.getAttribute('data-lang') === 'en';
     themeBtn.setAttribute('aria-label', en ? (isDark() ? 'Switch to light theme' : 'Switch to dark theme') : (isDark() ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기'));
-    langBtn.setAttribute('aria-label', en ? '한국어로 보기' : 'Switch to English');
+    Array.prototype.forEach.call(langBtns, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === (en ? 'en' : 'ko'))); });
   }
   themeBtn.addEventListener('click', function () {
     var next = isDark() ? 'light' : 'dark';
     root.setAttribute('data-theme', next); store('kl-theme', next); labels();
   });
-  langBtn.addEventListener('click', function () {
-    var next = root.getAttribute('data-lang') === 'en' ? 'ko' : 'en';
-    root.setAttribute('data-lang', next); root.lang = next; store('kl-lang', next);
-    document.title = next === 'en' ? 'Kanghyun Lee · 이강현' : '이강현 · Kanghyun Lee';
-    labels();
+  Array.prototype.forEach.call(langBtns, function (b) {
+    b.addEventListener('click', function () {
+      var next = b.getAttribute('data-set');
+      if (next === root.getAttribute('data-lang')) return;       // the active language stays as it is (not a toggle)
+      root.setAttribute('data-lang', next); root.lang = next; store('kl-lang', next);
+      document.title = next === 'en' ? 'Kanghyun Lee · 이강현' : '이강현 · Kanghyun Lee';
+      labels();
+    });
   });
   if (root.getAttribute('data-lang') === 'en') document.title = 'Kanghyun Lee · 이강현';
   labels();
@@ -184,6 +187,5 @@
     }
     if (!own && lb.open) { pushed = false; lb.close(); }
   });
-  var lbt = document.getElementById('lang-btn');
-  if (lbt) lbt.addEventListener('click', function () { setTimeout(function () { names(); if (lb.open) show(at); }, 0); });
+  Array.prototype.forEach.call(document.querySelectorAll('.lsb'), function (lbt) { lbt.addEventListener('click', function () { setTimeout(function () { names(); if (lb.open) show(at); }, 0); }); });
 })();
