@@ -129,7 +129,9 @@
   }
   var PA = window.PA = { lbName: lbName, _swallow: false, data: D, html: html, wire: wire, list: D.photos, _lb: null, _skip: false, _pop: 0 };
 })();
-/* P7: a line break right before '(' in the text of the 3D page, so a parenthetical starts on its own line (KO and EN, every width).
+/* P8: the P7 rule below is kept for BODY text. HEADINGS (h1-h6) get no break: the last word before '(' and the whole
+   parenthetical are wrapped in one nowrap span (class nw), so '(4)' / '(출원 1)' can never sit alone on a line.
+   ---- P7 text: P7: a line break right before '(' in the text of the 3D page, so a parenthetical starts on its own line (KO and EN, every width).
    The page text is rendered by app.js (not edited), so this walks the DOM: text nodes outside buttons/inputs/script/style get one
    <br class="pb"> before each top-level '(' that has text before it in the same block. Idempotent; runs again when app.js re-renders. */
 (function () {
@@ -155,10 +157,31 @@
     }
     return -1;
   }
+  // P8: heading text '<word> (...)' -> '<span class="nw"><word> (...)</span>' (nowrap). Idempotent: nodes inside .nw are skipped.
+  function joinInHeading(node) {
+    if (node.parentNode.className === 'nw') return;
+    var s = node.nodeValue, d = 0, j = -1, e = -1;
+    for (var q = 0; q < s.length; q++) {
+      var ch = s.charAt(q);
+      if (ch === '(') { if (d === 0 && j < 0) j = q; d++; }
+      else if (ch === ')' && d > 0 && --d === 0 && j >= 0) { e = q + 1; break; }
+    }
+    if (j < 0) return;
+    if (e < 0) e = s.length;
+    var head = s.slice(0, j).replace(/\s+$/, '');
+    if (!/\S/.test(before(blockOf(node), node) + head)) return;       // '(' is the first text of the heading: nothing to join to
+    var ws = head.search(/\S+$/); if (ws < 0) ws = head.length;       // start of the last word before '(' (if it is in an earlier node: just the parenthetical)
+    var span = document.createElement('span'); span.className = 'nw';
+    span.appendChild(document.createTextNode(s.slice(ws, e)));
+    var pre = document.createTextNode(s.slice(0, ws)), post = document.createTextNode(s.slice(e)), par = node.parentNode;
+    par.insertBefore(pre, node); par.insertBefore(span, node); par.insertBefore(post, node); par.removeChild(node);
+    if (post.nodeValue.indexOf('(') >= 0) joinInHeading(post);
+  }
   function pass() {
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), list = [], n;
     while ((n = w.nextNode())) if (n.nodeValue.indexOf('(') >= 0 && !skipped(n)) list.push(n);
     list.forEach(function (node) {
+      if (/^H[1-6]$/.test(blockOf(node).tagName)) { joinInHeading(node); return; }
       var k = firstBreak(node);
       while (k >= 0) {
         var s = node.nodeValue, br = document.createElement('br'); br.className = 'pb';
