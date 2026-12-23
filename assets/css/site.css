@@ -280,3 +280,12 @@ a.work:hover{text-decoration:none;color:var(--text);border-color:var(--accent);t
 .lsb:hover .lsi{border-color:var(--accent)}
 .lsb[aria-pressed="true"]{color:var(--badge-ink)}
 .lsb[aria-pressed="true"] .lsi{background:var(--badge-bg)}
+/* P8: root Skills > Languages (label + chips like Skills) */
+.chips+.label{margin-top:26px}
+/* P8: Out of Lab stat card. (a) the 72 px line box no longer applies to the caption (it made 2-line captions 72 px per line);
+   (b) <dd> lost the browser's 40 px start margin, so retreats/staff values line up with their labels */
+.big{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:6px}
+.big small{margin-left:0;line-height:1.3;min-width:0}
+.bigsub{font-size:16px;font-weight:700;line-height:24px;color:var(--accent);margin:6px 0 0}
+.mini{margin-top:22px}
+.mini dd{margin:0}
